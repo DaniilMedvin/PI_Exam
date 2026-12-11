@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обмін валют</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <div class="tiles"></div>
+  <div class="seams">
+    <div class="pulse"></div>
+    <div class="pulse pulse--late"></div>
+  </div>
+</div>
+
+<main class="page">
+  <section class="shell reveal" style="--i:0">
+    <div class="core">
+      <span class="eyebrow reveal" style="--i:1">Обмін валют</span>
+      <h1 class="title reveal" style="--i:2">Скільки валюти можна придбати</h1>
+      <p class="lead reveal" style="--i:3">Введіть суму в гривнях, оберіть валюту та натисніть кнопку розрахунку.</p>
+
+      <form id="exchange" class="form" novalidate>
+        <div class="field reveal" style="--i:4">
+          <label class="label" for="amount">Сума в гривнях</label>
+          <div class="input-shell">
+            <div class="input-core">
+              <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00">
+              <span class="suffix">UAH</span>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="currencies reveal" style="--i:5">
+          <legend class="label">Валюта</legend>
+          <div class="pills">
+            <div class="pill">
+              <input type="radio" name="currency" id="usd" value="USD" checked>
+              <label for="usd"><span class="code">USD</span><span class="name">Долар США</span></label>
+            </div>
+            <div class="pill">
+              <input type="radio" name="currency" id="eur" value="EUR">
+              <label for="eur"><span class="code">EUR</span><span class="name">Євро</span></label>
+            </div>
+            <div class="pill">
+              <input type="radio" name="currency" id="pln" value="PLN">
+              <label for="pln"><span class="code">PLN</span><span class="name">Злотий</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <div class="actions reveal" style="--i:6">
+          <button type="submit" class="btn btn--primary">
+            <span class="btn-text">Розрахунок</span>
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </button>
+          <button type="reset" class="btn btn--ghost">
+            <span class="btn-text">Відміна</span>
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg>
+            </span>
+          </button>
+        </div>
+      </form>
+
+      <div id="result" class="result" aria-live="polite" hidden>
+        <span class="result-label">Ви отримаєте</span>
+        <strong class="result-value"></strong>
+        <span class="result-meta"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="backdrop.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
